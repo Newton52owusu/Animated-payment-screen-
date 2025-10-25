@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <section class="container">
+        <section class="invoice-container">
+            <div class="invoice-slot">
+                <div class="slot-hole"></div>
+            </div>
+            <div class="invoice">
+                <h2 class="title">Trip Invoice &mdash; Japan Summer 2025</h2>
+                <p class="amount">Total <span class="value">$30,000</span></p>
+                <p class="amount">Per Person <span class="value">$6,000</span></p>
+                <hr>
+                <ul class="payers-list">
+                    <li>
+                        <div class="payer-image-container">
+                            <img src="https://res.cloudinary.com/dmuyehme1/image/upload/v1761081494/user1_okmfkd.png" alt="">
+                        </div>
+                        <p>You
+                        <span class="pay-tag"><i class="fa-solid fa-circle-check"></i>Paid</span>
+                        </p>
+                    </li>
+                    <li>
+                        <div class="payer-image-container">
+                            <img src="https://res.cloudinary.com/dmuyehme1/image/upload/v1761082627/user4_dujvoe.svg" alt="">
+                        </div>
+                        <p>Olabode
+                        <span class="pay-tag"><i class="fa-solid fa-circle-check"></i>Paid</span>
+                        </p>
+                    </li>
+                    <li>
+                        <div class="payer-image-container">
+                            <img src="https://res.cloudinary.com/dmuyehme1/image/upload/v1761082286/user3_ue0zzq.avif" alt="">
+                        </div>
+                        <p>Lukmon
+                        <span class="pay-tag"><i class="fa-solid fa-circle-check"></i>Paid</span>
+                        </p>
+                    </li>
+                    <li>
+                        <div class="payer-image-container">
+                            <img src="https://res.cloudinary.com/dmuyehme1/image/upload/v1761081494/user1_okmfkd.png" alt="">
+                        </div>
+                        <p>Hope
+                        <span class="pay-tag"><i class="fa-solid fa-clock"></i>Unpaid</span>
+                        </p>
+                    </li>
+                    <li>
+                        <div class="payer-image-container">
+                            <img src="https://res.cloudinary.com/dmuyehme1/image/upload/v1761082184/user2_b821x7.avif" alt="">
+                        </div>
+                        <p>Dara
+                        <span class="pay-tag"><i class="fa-solid fa-clock"></i>Unpaid</span>
+                        </p>
+                    </li>
+                </ul>
+                    <div class="payment-status">
+                        <p class="heading">Payment Status <span>Unpaid</span></p>
+                        <div class="status-progress">
+                            <div class="checkpoint">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="checkpoint">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="checkpoint">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="checkpoint">
+                                <i class="circle"></i>
+                            </div>
+                            <div class="checkpoint">
+                                <i class="fa-solid fa-stamp"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn reminder-btn">Send Reminder</button>
+                        <button class="btn download-btn">Download Invoice</button>
+                    </div>
+            </div>
+        </section>
+        <hr>
+        <div class="payment-info">
+            <p>Payment Method</p>
+            <div class="card-info">
+                <p>Visa Ending 2986</p>
+                <span class="card-icon"></span>
+            </div>
+        </div>
+        <button class="pay-now-btn">Pay Now</button>
+    </section>
+   <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const invoice = document.querySelector('.invoice');
+            invoice.style.overflow = 'hidden';
+            invoice.style.height = 'auto';
+            const fullHeight = invoice.offsetHeight;
+            invoice.style.height = '0px';
+
+            let start = null;
+            const duration = 5000; // 3 seconds
+
+            function animate(timestamp) {
+                if (!start) start = timestamp;
+                const progress = Math.min((timestamp - start) / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3); // Cubic ease-out for smooth deceleration
+                const currentHeight = fullHeight * easeOut;
+                invoice.style.height = currentHeight + 'px';
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    // Ensure exact final height after animation
+                    invoice.style.height = fullHeight + 'px';
+                }
+            }
+
+            requestAnimationFrame(animate);
+        });
+    </script> 
+
+    
+</body>
+</html>
